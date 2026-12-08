@@ -17,6 +17,7 @@
     { label: "About",                        href: "info.html" },
     { label: "Acquisitions",                 href: "acquisitions.html" },
     { label: "Artists",                      href: "artists.html" },
+    { label: "In The Flesch",                href: "in-the-flesch.html" },
     { label: "Services",                     href: "consultations.html" },
     { label: "Events",                       href: "events.html" },
     { label: "Reading List",                 href: "reading.html" },
