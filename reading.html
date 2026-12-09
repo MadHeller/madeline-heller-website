@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=20261208a">
   <link rel="stylesheet" href="css/base.css?v=20261208a">
   <link rel="stylesheet" href="css/components.css?v=20261208a">
-  <link rel="stylesheet" href="css/pages.css?v=20261208a">
+  <link rel="stylesheet" href="css/pages.css?v=20261209a">
   <script src="js/site.js?v=20261208a" defer></script>
   <!-- Visitor statistics (GoatCounter: privacy-friendly, no cookies). Dashboard: https://madelineheller.goatcounter.com -->
   <script data-goatcounter="https://madelineheller.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -40,6 +40,10 @@
           <a class="btn" href="https://bookshop.org/shop/flesch" target="_blank" rel="noopener sponsored">Browse my Bookshop.org shop</a>
         </div>
       </div>
+    </section>
+
+    <section class="bookstrip" aria-label="Book covers from my reading list">
+      <div class="bookstrip__track" data-bookstrip></div>
     </section>
 
     <section class="section--tight acq-section" id="museums">
@@ -397,5 +401,35 @@
   </main>
 
   <div data-footer></div>
+  <script>
+    (function () {
+      var track = document.querySelector('[data-bookstrip]');
+      if (!track) return;
+      var items = [];
+      document.querySelectorAll('.readlist__item').forEach(function (li) {
+        var img = li.querySelector('.readlist__cover');
+        var a = li.querySelector('a.readlist__btn');
+        if (!img || !a || img.classList.contains('readlist__cover--blank')) return;
+        items.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', href: a.href });
+      });
+      function build(hidden) {
+        var set = document.createElement('div');
+        set.className = 'bookstrip__set';
+        if (hidden) set.setAttribute('aria-hidden', 'true');
+        items.forEach(function (b) {
+          var link = document.createElement('a');
+          link.href = b.href; link.target = '_blank'; link.rel = 'noopener sponsored';
+          if (hidden) link.tabIndex = -1;
+          var im = document.createElement('img');
+          im.src = b.src; im.alt = hidden ? '' : b.alt; im.height = 180; im.loading = 'lazy'; im.decoding = 'async';
+          link.appendChild(im); set.appendChild(link);
+        });
+        return set;
+      }
+      track.appendChild(build(false));
+      track.appendChild(build(true));
+      track.style.setProperty('--strip-time', Math.max(40, items.length * 3) + 's');
+    })();
+  </script>
 </body>
 </html>
